@@ -221,8 +221,8 @@ local function update_gui(player_index, search_data, network, label)
       type = "drop-down",
       name = "search-location",
       items = {
-        {"string-mod-setting-name.local-search"},
-        {"string-mod-setting-name.remote-search"}
+        {"string-mod-setting.local-search"},
+        {"string-mod-setting.remote-search"}
       },
       selected_index = player.mod_settings["widih-search-location"].value == "local-search" and 1 or 2
     }
