@@ -6,7 +6,7 @@
 -- ============================================================================
 
 ---@param event ConfigurationChangedData
-script.on_configuration_changed(function (event)
+script.on_configuration_changed(function(event)
   if not event.mod_changes["what-items-do-i-have"] then return end
   -- when the mod version changes, delete the UI so it's recreated from the ground up (in case anything changes)
   for _, player in pairs(game.players) do
@@ -26,7 +26,7 @@ defines.content_visibility = {
 ---@param surface LuaSurface
 ---@return LocalisedString|string
 local function get_location(surface)
-  return surface.localised_name or (surface.platform or {}).name or {"space-location-name." .. surface.name}
+  return surface.localised_name or (surface.platform or {}).name or { "space-location-name." .. surface.name }
 end
 
 ---@param player_index uint
@@ -41,7 +41,7 @@ local function calculate_location(player_index)
   local frame_height = 80 * player.display_scale
   return {
     player.display_resolution.width / 2 - width / 2 - offset - frame_width,
-    player.display_resolution.height - height - frame_height
+    player.display_resolution.height - height - frame_height,
   } --[[@as {[1]: int32, [2]: int32}]]
 end
 
@@ -103,16 +103,16 @@ local int_to_hex = {
   "C",
   "D",
   "E",
-  "F"
+  "F",
 }
 
 local quality_hex = {}
 for q, quality in pairs(prototypes.quality) do
   local hex = "#"
-  for _, int in pairs{
+  for _, int in pairs {
     math.floor(quality.color.r * 255),
     math.floor(quality.color.g * 255),
-    math.floor(quality.color.b * 255)
+    math.floor(quality.color.b * 255),
   } do
     local msb = math.floor(int / 16)
     hex = hex .. int_to_hex[msb + 1] .. int_to_hex[int - msb * 16 + 1]
@@ -137,43 +137,43 @@ local function update_gui(player_index, search_data, network, label)
   -- if window content does not exist (mod version change or fresh install)
   if not window then
     -- create new window
-    window = player.gui.screen.add{
+    window = player.gui.screen.add {
       type = "frame",
       name = "widih-window",
       direction = "horizontal",
-      style = "invisible_frame"
+      style = "invisible_frame",
     }
     window.visible = false
 
-    window.add{
+    window.add {
       type = "frame",
       name = "main",
-      direction = "vertical"
+      direction = "vertical",
     }.drag_target = window
 
-    window.add{
+    window.add {
       type = "frame",
       name = "settings",
-      direction = "vertical"
+      direction = "vertical",
     }.drag_target = window
     window.settings.visible = false
 
-    window.settings.add{
+    window.settings.add {
       type = "flow",
       name = "titlebar",
-      direction = "horizontal"
+      direction = "horizontal",
     }.drag_target = window
 
-    window.settings.titlebar.add{
+    window.settings.titlebar.add {
       type = "label",
       style = "frame_title",
-      caption = {"widih-window.settings"}
+      caption = { "widih-window.settings" },
     }.drag_target = window
 
     -- drag space thingy
-    local header = window.settings.titlebar.add{
+    local header = window.settings.titlebar.add {
       type = "empty-widget",
-      style = "draggable_space_header"
+      style = "draggable_space_header",
     }
 
     header.style.horizontally_stretchable = true
@@ -182,103 +182,103 @@ local function update_gui(player_index, search_data, network, label)
     header.style.right_margin = 4
     header.drag_target = window
 
-    window.settings.titlebar.add{
+    window.settings.titlebar.add {
       type = "sprite-button",
       name = "settings-close",
       style = "frame_action_button",
       sprite = "utility/close",
-      tooltip = { "widih-window.close-tooltip" }
+      tooltip = { "widih-window.close-tooltip" },
     }
 
     -- main content
-    window.settings.add{
+    window.settings.add {
       type = "frame",
       name = "sub",
       direction = "vertical",
-      style = "inside_shallow_frame_with_padding_and_vertical_spacing"
+      style = "inside_shallow_frame_with_padding_and_vertical_spacing",
     }.style.horizontal_align = "right"
 
-    window.settings.sub.add{
+    window.settings.sub.add {
       type = "checkbox",
       name = "update-hand",
       state = player.mod_settings["widih-update-hand"].value,
-      caption = {"mod-setting-name.widih-update-hand"}
+      caption = { "mod-setting-name.widih-update-hand" },
     }
 
-    window.settings.sub.add{
+    window.settings.sub.add {
       type = "checkbox",
       name = "update-hover",
       state = player.mod_settings["widih-update-hover"].value,
-      caption = {"mod-setting-name.widih-update-hover"}
+      caption = { "mod-setting-name.widih-update-hover" },
     }
 
-    window.settings.sub.add{
+    window.settings.sub.add {
       type = "label",
-      caption = {"mod-setting-name.widih-search-location"}
+      caption = { "mod-setting-name.widih-search-location" },
     }
 
-    window.settings.sub.add{
+    window.settings.sub.add {
       type = "drop-down",
       name = "search-location",
       items = {
-        {"string-mod-setting.local-search"},
-        {"string-mod-setting.remote-search"}
+        { "string-mod-setting.local-search" },
+        { "string-mod-setting.remote-search" },
       },
-      selected_index = player.mod_settings["widih-search-location"].value == "local-search" and 1 or 2
+      selected_index = player.mod_settings["widih-search-location"].value == "local-search" and 1 or 2,
     }
 
-    window.settings.sub.add{
+    window.settings.sub.add {
       type = "checkbox",
       name = "show-surface",
       state = player.mod_settings["widih-show-surface"].value,
-      caption = {"mod-setting-name.widih-show-surface"}
+      caption = { "mod-setting-name.widih-show-surface" },
     }
 
-    window.settings.sub.add{
+    window.settings.sub.add {
       type = "checkbox",
       name = "auto-hide",
       state = player.mod_settings["widih-auto-hide"].value,
-      caption = {"mod-setting-name.widih-auto-hide"}
+      caption = { "mod-setting-name.widih-auto-hide" },
     }
 
-    window.settings.sub.add{
+    window.settings.sub.add {
       type = "checkbox",
       name = "ignore-zero-count",
       state = player.mod_settings["widih-ignore-zero-count"].value,
-      caption = {"mod-setting-name.widih-ignore-zero-count"}
+      caption = { "mod-setting-name.widih-ignore-zero-count" },
     }
 
-    window.settings.sub.add{
+    window.settings.sub.add {
       type = "checkbox",
       name = "search-orbited",
       state = player.mod_settings["widih-search-orbited-planet"].value,
-      caption = {"mod-setting-name.widih-search-orbited-planet"}
+      caption = { "mod-setting-name.widih-search-orbited-planet" },
     }
 
-    window.settings.sub.add{
+    window.settings.sub.add {
       type = "checkbox",
       name = "invert-sort",
       state = player.mod_settings["widih-invert-sort"].value,
-      caption = {"mod-setting-name.widih-invert-sort"}
+      caption = { "mod-setting-name.widih-invert-sort" },
     }
 
-    window.main.add{
+    window.main.add {
       type = "flow",
       name = "titlebar",
-      direction = "horizontal"
+      direction = "horizontal",
     }.style.natural_width = 180
     window.main.titlebar.drag_target = window
-    window.main.titlebar.add{
+    window.main.titlebar.add {
       type = "label",
       name = "label",
       style = "frame_title",
-      caption = label or {"widih-network.nil"}
+      caption = label or { "widih-network.nil" },
     }.drag_target = window
 
     -- drag space thingy
-    header = window.main.titlebar.add{
+    header = window.main.titlebar.add {
       type = "empty-widget",
-      style = "draggable_space_header"
+      style = "draggable_space_header",
     }
 
     header.style.horizontally_stretchable = true
@@ -287,59 +287,59 @@ local function update_gui(player_index, search_data, network, label)
     header.style.right_margin = 4
     header.drag_target = window
 
-    window.main.titlebar.add{
+    window.main.titlebar.add {
       type = "sprite-button",
       name = "pin",
       style = "frame_action_button",
       sprite = "widih-pin-white",
       hovered_sprite = "widih-pin-black",
       clicked_sprite = "widih-pin-black",
-      tooltip = {"widih-window.pin-tooltip"}
+      tooltip = { "widih-window.pin-tooltip" },
     }
 
-    window.main.titlebar.add{
+    window.main.titlebar.add {
       type = "sprite-button",
       name = "settings",
       style = "frame_action_button",
       sprite = "widih-gear-white",
       hovered_sprite = "widih-gear-black",
       clicked_sprite = "widih-gear-black",
-      tooltip = {"widih-window.settings-tooltip"}
+      tooltip = { "widih-window.settings-tooltip" },
     }
 
-    window.main.titlebar.add{
+    window.main.titlebar.add {
       type = "sprite-button",
       name = "main-close",
       style = "frame_action_button",
       sprite = "utility/close",
-      tooltip = { "widih-window.close-tooltip" }
+      tooltip = { "widih-window.close-tooltip" },
     }
 
     -- main content
-    window.main.add{
+    window.main.add {
       type = "frame",
       name = "sub",
       direction = "vertical",
-      style = "inside_shallow_frame_with_padding_and_vertical_spacing"
+      style = "inside_shallow_frame_with_padding_and_vertical_spacing",
     }
 
     -- labels, only show if required and one at a time
-    window.main.sub.add{
+    window.main.sub.add {
       type = "label",
       name = "error-no-network",
-      caption = {"widih-window.error-no-network"}
+      caption = { "widih-window.error-no-network" },
     }
 
-    window.main.sub.add{
+    window.main.sub.add {
       type = "label",
       name = "error-bad-entity",
-      caption = {"widih-window.error-bad-entity"}
+      caption = { "widih-window.error-bad-entity" },
     }
 
-    window.main.sub.add{
+    window.main.sub.add {
       type = "table",
       name = "table",
-      column_count = 5
+      column_count = 5,
     }.style.horizontal_spacing = 5
   else
     window.settings.sub["update-hand"].state = player.mod_settings["widih-update-hand"].value --[[@as boolean]]
@@ -356,7 +356,7 @@ local function update_gui(player_index, search_data, network, label)
     thin_window = player.gui.screen.add {
       type = "frame",
       name = "widih-thin-window",
-      direction = "vertical"
+      direction = "vertical",
     }
     thin_window.style.padding = 4
     thin_window.style.width = 188
@@ -365,27 +365,27 @@ local function update_gui(player_index, search_data, network, label)
     thin_window.visible = false
 
     -- main content
-    thin_window.add{
+    thin_window.add {
       type = "flow",
       name = "titlebar",
-      direction = "horizontal"
+      direction = "horizontal",
     }
     thin_window.titlebar.drag_target = thin_window
     thin_window.titlebar.style.natural_width = 180
-    thin_window.titlebar.add{
+    thin_window.titlebar.add {
       type = "label",
       name = "label",
       style = "caption_label",
-      caption = label or {"widih-network.nil"}
+      caption = label or { "widih-network.nil" },
     }
     thin_window.titlebar.label.drag_target = thin_window
     thin_window.titlebar.label.style.top_padding = -2
 
     -- drag space thingy
-    thin_window.titlebar.add{
+    thin_window.titlebar.add {
       type = "empty-widget",
       name = "header",
-      style = "draggable_space_header"
+      style = "draggable_space_header",
     }
 
     thin_window.titlebar.header.drag_target = thin_window
@@ -393,7 +393,7 @@ local function update_gui(player_index, search_data, network, label)
     thin_window.titlebar.header.style.height = 14
     thin_window.titlebar.header.style.right_margin = 4
 
-    thin_window.titlebar.add{
+    thin_window.titlebar.add {
       type = "sprite-button",
       name = "pin",
       style = "frame_action_button",
@@ -401,23 +401,23 @@ local function update_gui(player_index, search_data, network, label)
       hovered_sprite = "widih-pin-black",
       clicked_sprite = "widih-pin-black",
       toggled = true,
-      tooltip = {"widih-window.unpin-tooltip"}
+      tooltip = { "widih-window.unpin-tooltip" },
     }.style.size = 14
 
-    thin_window.titlebar.add{
+    thin_window.titlebar.add {
       type = "sprite-button",
       name = "main-close",
       style = "frame_action_button",
       sprite = "utility/close",
-      tooltip = { "widih-window.close-tooltip" }
+      tooltip = { "widih-window.close-tooltip" },
     }.style.size = 14
 
     -- -- main content
-    thin_window.add{
+    thin_window.add {
       type = "frame",
       name = "sub",
       direction = "horizontal",
-      style = "inside_shallow_frame_with_padding_and_vertical_spacing"
+      style = "inside_shallow_frame_with_padding_and_vertical_spacing",
     }
     thin_window.sub.style.top_padding = 3
     thin_window.sub.style.bottom_padding = 3
@@ -425,28 +425,28 @@ local function update_gui(player_index, search_data, network, label)
     thin_window.sub.style.right_padding = 3
 
     -- labels, only show if required and one at a time
-    thin_window.sub.add{
+    thin_window.sub.add {
       type = "label",
       name = "error-no-network",
-      caption = {"widih-window.error-no-network"}
+      caption = { "widih-window.error-no-network" },
     }
 
-    thin_window.sub.add{
+    thin_window.sub.add {
       type = "label",
       name = "error-bad-entity",
-      caption = {"widih-window.error-bad-entity"}
+      caption = { "widih-window.error-bad-entity" },
     }
 
-    thin_window.sub.add{
+    thin_window.sub.add {
       type = "table",
       name = "table",
-      column_count = 5
+      column_count = 5,
     }.style.horizontal_spacing = 2
   end
 
   -- reset location if out of bounds
   if window.location.x >= player.display_resolution.width - 100 or window.location.y >= player.display_resolution.height - 100 then
-    window.location = {0, 0}
+    window.location = { 0, 0 }
   end
   if thin_window.location.x >= player.display_resolution.width - 100 or thin_window.location.y >= player.display_resolution.height - 100 then
     thin_window.location = calculate_location(player.index)
@@ -456,8 +456,8 @@ local function update_gui(player_index, search_data, network, label)
     window.main.titlebar.label.caption = label
     thin_window.titlebar.label.caption = label
   end
-  
-  -- update settings, might move to the 
+
+  -- update settings, might move to the
   window.settings.sub["search-location"].selected_index = player.mod_settings["widih-search-location"].value == "local-search" and 1 or 2
   window.settings.sub["show-surface"].state = player.mod_settings["widih-show-surface"].value --[[@as boolean]]
   window.settings.sub["auto-hide"].state = player.mod_settings["widih-auto-hide"].value --[[@as boolean]]
@@ -513,8 +513,8 @@ local function update_gui(player_index, search_data, network, label)
           sprite = "item." .. item_data.name,
           quality = item_data.quality,
           number = item_data.count,
-          tooltip = {item_tooltip, {"?", {"entity-name." .. item_data.name}, {"item-name." .. item_data.name}}, item_data.count, {"quality-name." .. item_data.quality}, quality_hex[item_data.quality]},
-          resize_to_sprite = false
+          tooltip = { item_tooltip, { "?", { "entity-name." .. item_data.name }, { "item-name." .. item_data.name } }, item_data.count, { "quality-name." .. item_data.quality }, quality_hex[item_data.quality] },
+          resize_to_sprite = false,
         } --[[@as LuaGuiElement.add_param]].style.size = thin_mode and 32 or 40
         counted = counted + 1
       end
@@ -549,16 +549,16 @@ local function search(player_index, item)
         surface = planet and planet.surface
         if surface then
           network = surface.find_closest_logistic_network_by_position(player.position, player.force)
-          label = location and {"widih-network.logistic-r", get_location(surface)} or {"widih-network.logistic"}
+          label = location and { "widih-network.logistic-r", get_location(surface) } or { "widih-network.logistic" }
         end
       end
       if not surface or not network then
         network = platform.hub.get_inventory(defines.inventory.hub_main)
-        label = location and {"widih-network.platform-r", get_location(platform.surface)} or {"widih-network.platform"}
+        label = location and { "widih-network.platform-r", get_location(platform.surface) } or { "widih-network.platform" }
       end
     else
       network = surface.find_closest_logistic_network_by_position(player.position, player.force)
-      label = location and {"widih-network.logistic-r", get_location(surface)} or {"widih-network.logistic"}
+      label = location and { "widih-network.logistic-r", get_location(surface) } or { "widih-network.logistic" }
     end
   end
 
@@ -576,13 +576,13 @@ local function search(player_index, item)
     for quality in pairs(prototypes.quality) do
       if quality ~= "quality-unknown" then
         -- just shove the following into the table when required
-        search_data[#search_data+1] = {
+        search_data[#search_data + 1] = {
           name = item,
           quality = quality,
-          count = network.get_item_count{
+          count = network.get_item_count {
             name = item,
-            quality = quality
-          }
+            quality = quality,
+          },
         }
       end
     end
@@ -593,7 +593,7 @@ end
 
 -- update gui events to reflect
 ---@param event EventData.on_gui_click
-script.on_event(defines.events.on_gui_click, function (event)
+script.on_event(defines.events.on_gui_click, function(event)
 
   if event.element.get_mod() ~= "what-items-do-i-have" then return end
 
@@ -610,28 +610,28 @@ script.on_event(defines.events.on_gui_click, function (event)
     window.settings.visible = open
     window.main.titlebar.settings.toggled = open
   elseif event.element.name == "update-hand" then
-    player.mod_settings["widih-update-hand"] = {value = event.element.state}
+    player.mod_settings["widih-update-hand"] = { value = event.element.state }
   elseif event.element.name == "update-hover" then
-    player.mod_settings["widih-update-hover"] = {value = event.element.state}
+    player.mod_settings["widih-update-hover"] = { value = event.element.state }
   elseif event.element.name == "show-surface" then
-    player.mod_settings["widih-show-surface"] = {value = event.element.state}
+    player.mod_settings["widih-show-surface"] = { value = event.element.state }
   elseif event.element.name == "auto-hide" then
-    player.mod_settings["widih-auto-hide"] = {value = event.element.state}
+    player.mod_settings["widih-auto-hide"] = { value = event.element.state }
   elseif event.element.name == "ignore-zero-count" then
-    player.mod_settings["widih-ignore-zero-count"] = {value = event.element.state}
+    player.mod_settings["widih-ignore-zero-count"] = { value = event.element.state }
   elseif event.element.name == "invert-sort" then
-    player.mod_settings["widih-invert-sort"] = {value = event.element.state}
+    player.mod_settings["widih-invert-sort"] = { value = event.element.state }
   elseif event.element.name == "search-orbited" then
-    player.mod_settings["widih-search-orbited-planet"] = {value = event.element.state}
+    player.mod_settings["widih-search-orbited-planet"] = { value = event.element.state }
   elseif event.element.name == "pin" then
-    player.mod_settings["widih-thin-window"] = {value = not player.mod_settings["widih-thin-window"].value}
+    player.mod_settings["widih-thin-window"] = { value = not player.mod_settings["widih-thin-window"].value }
   elseif event.element.type == "sprite-button" and event.alt then
     player.open_factoriopedia_gui(prototypes.item[event.element.sprite:sub(6)])
   elseif event.element.type == "sprite-button" and not event.alt then
     if player.clear_cursor() then
       player.cursor_ghost = {
         name = event.element.sprite:sub(6),
-        quality = event.element.quality
+        quality = event.element.quality,
       }
     end
   end
@@ -651,24 +651,24 @@ end)
 
 -- update GUI when search location changes
 ---@param event EventData.on_gui_selection_state_changed
-script.on_event(defines.events.on_gui_selection_state_changed, function (event)
+script.on_event(defines.events.on_gui_selection_state_changed, function(event)
   if event.element.get_mod() ~= "what-items-do-i-have" then return end
 
   local player = game.get_player(event.player_index)
-  player.mod_settings["widih-search-location"] = {value = event.element.selected_index == 1 and "local-search" or "remote-search"}
+  player.mod_settings["widih-search-location"] = { value = event.element.selected_index == 1 and "local-search" or "remote-search" }
 
   search(player.index)
 end)
 
 -- update GUI when player changes remote view (not to/from remote view)
 ---@param event EventData.on_player_changed_surface
-script.on_event(defines.events.on_player_changed_surface, function (event)
+script.on_event(defines.events.on_player_changed_surface, function(event)
   search(event.player_index)
 end)
 
 -- update the GUI when mod settings change
 ---@param event EventData.on_runtime_mod_setting_changed
-script.on_event(defines.events.on_runtime_mod_setting_changed, function (event)
+script.on_event(defines.events.on_runtime_mod_setting_changed, function(event)
   if event.setting_type == "runtime-per-user" and event.player_index then
     update_gui(event.player_index, {}, true)
   end
@@ -688,7 +688,7 @@ script.on_event("widih-search-network", function(event)
   end
 
   -- get item
-  local item = prototype.base_type == "item" and not prototypes.item[prototype.name].has_flag("spawnable") and prototype.name or
+  local item = prototype.base_type == "item" and not prototypes.item[prototype.name].has_flag "spawnable" and prototype.name or
     prototype.base_type == "equipment" and prototypes.equipment[prototype.name].take_result and prototypes.equipment[prototype.name].take_result.name or
     prototype.base_type == "recipe" and prototypes.recipe[prototype.name].main_product and prototypes.recipe[prototype.name].main_product.type == "item" and prototypes.recipe[prototype.name].main_product.name or
     prototype.base_type == "entity" and prototypes.entity[prototype.name].items_to_place_this and #prototypes.entity[prototype.name].items_to_place_this == 1 and prototypes.entity[prototype.name].items_to_place_this[1].name or nil
@@ -699,13 +699,13 @@ end)
 
 -- update on hand stack change
 ---@param event EventData.on_player_cursor_stack_changed
-script.on_event(defines.events.on_player_cursor_stack_changed, function (event)
+script.on_event(defines.events.on_player_cursor_stack_changed, function(event)
   local player = game.get_player(event.player_index)
   if not player.is_cursor_empty() and player.mod_settings["widih-update-hand"].value then
 
     local item = player.cursor_ghost and player.cursor_ghost.name.name or player.cursor_stack.valid_for_read and player.cursor_stack.name
 
-    if player.is_cursor_blueprint() or not item or prototypes.item[item].has_flag("spawnable") then return end
+    if player.is_cursor_blueprint() or not item or prototypes.item[item].has_flag "spawnable" then return end
 
     search(player.index, item)
     show_gui(player.index)
@@ -721,7 +721,7 @@ script.on_event(defines.events.on_selected_entity_changed, function(event)
   if player.mod_settings["widih-update-hover"].value and player.selected then
     local prototype = prototypes.entity[player.selected.type == "entity-ghost" and player.selected.ghost_name or player.selected.name]
 
-    if not prototype.mineable_properties.products or not prototype.has_flag("player-creation") then return end
+    if not prototype.mineable_properties.products or not prototype.has_flag "player-creation" then return end
 
     local item = prototype.mineable_properties.products[1].name
 

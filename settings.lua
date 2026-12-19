@@ -5,7 +5,7 @@
 -- See LICENSE for complete terms.
 -- ============================================================================
 
-data:extend{
+data:extend {
   {
     type = "bool-setting",
     name = "widih-update-hand",
@@ -35,19 +35,19 @@ data:extend{
     name = "widih-thin-window",
     setting_type = "runtime-per-user",
     default_value = false,
-    hidden = true
+    hidden = true,
   },
   {
     type = "bool-setting",
     name = "widih-ignore-zero-count",
     setting_type = "runtime-per-user",
-    default_value = false
+    default_value = false,
   },
   {
     type = "bool-setting",
     name = "widih-invert-sort",
     setting_type = "runtime-per-user",
-    default_value = false
+    default_value = false,
   },
   {
     type = "string-setting",
@@ -56,13 +56,13 @@ data:extend{
     default_value = "local-search",
     allowed_values = {
       "local-search",
-      "remote-search"
-    }
+      "remote-search",
+    },
   },
   {
     type = "bool-setting",
     name = "widih-search-orbited-planet",
     setting_type = "runtime-per-user",
-    default_value = false
-  }
+    default_value = false,
+  },
 }
